@@ -1,12 +1,17 @@
-// Broken resolution: the loophole is the joke — kneeling on the rug
-// at 2 a.m. by the charging cable, a monk at prayer, technically
-// not in bed. Specific date, one visual scene, twist at the end.
+// The comedy is legalistic compliance: the resolution survives
+// on a technicality while its owner relocates to bathroom tile.
+// A dated timestamp and a measured distance sell the loophole.
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const line =
-  "Resolved: no phone in bed. By Jan 3, I was kneeling on the rug at 2 a.m., scrolling by the charging cable like a monk at prayer — technically not in bed.";
-if (line.length > 160) throw new Error("over the 160-char limit");
+const cap = 160;
+const punchline =
+  "Resolution: no phone in bed. Jan 4, 1:47 a.m.: me on the cold bathroom tile for 38 minutes, 6 feet from the mattress, scrolling guilt-free.";
+
+if (punchline.length > cap) {
+  throw new Error(`entry runs ${punchline.length} chars, cap is ${cap}`);
+}
 
 mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", line + "\n");
-console.log(`${line} (${line.length}/160)`);
+writeFileSync("/output/entry.txt", `${punchline}\n`, "utf8");
+console.log(punchline);
+console.log(`chars: ${punchline.length}/${cap}`);
